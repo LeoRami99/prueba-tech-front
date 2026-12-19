@@ -84,6 +84,7 @@ export default function ProductCard({
             src={product.image.src}
             alt={product.image.alt}
             fill
+            loading="eager"
             sizes="(min-width: 1024px) 360px, (min-width: 768px) 50vw, 100vw"
             onError={() => setImageError(true)}
             className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-105"
