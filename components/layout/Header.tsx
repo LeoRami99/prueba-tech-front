@@ -14,6 +14,7 @@ import {
   IoSearchOutline,
 } from "react-icons/io5";
 import { AiOutlineShoppingCart } from "react-icons/ai";
+import Button from "../ui/Button";
 
 const iconButtonClass =
   "relative inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-foreground/85 transition-colors hover:bg-background hover:text-primary dark:hover:bg-surface-muted dark:hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
@@ -87,7 +88,6 @@ const Header = () => {
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between gap-3 py-3.5 lg:gap-5">
-          {/* Logo */}
           <a
             href="#inicio"
             aria-label={BRAND_NAME.full}
@@ -121,7 +121,7 @@ const Header = () => {
                 onChange={(event) => setSearchQuery(event.target.value)}
                 placeholder="Cerca test o corsi..."
                 autoComplete="off"
-                className="h-10 w-44 rounded-full border border-border bg-background/80 pl-9 pr-8 text-xs font-medium text-foreground transition-all placeholder:text-muted/80 hover:border-accent/60 focus:w-56 focus:border-accent focus:bg-surface focus:outline-none focus:ring-2 focus:ring-accent/25 xl:w-52 xl:focus:w-64"
+                className="h-10 w-44 rounded-full  bg-background/80 pl-9 pr-8 text-xs font-medium text-foreground transition-all placeholder:text-muted/80 hover:border-accent/60 focus:w-56 focus:border-accent focus:bg-surface focus:outline-none focus:ring-2 focus:ring-accent/25 xl:w-52 xl:focus:w-64"
               />
               {searchQuery.length > 0 && (
                 <button
@@ -136,14 +136,17 @@ const Header = () => {
             </form>
 
             {/* Botón "Accedi" (solo visual, según especificación) */}
-            <button
+            <Button
               type="button"
+              variant="secondary"
               aria-label="Accedi all'area riservata"
-              className="hidden h-10 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-4xl border border-primary/20 bg-background px-4 text-sm font-bold text-primary transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground sm:inline-flex dark:border-border dark:bg-surface-muted dark:text-accent dark:hover:border-accent dark:hover:bg-accent dark:hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
-              <IoPersonCircleOutline className="h-4.5 w-4.5" aria-hidden="true" />
+              <IoPersonCircleOutline
+                className="h-4.5 w-4.5"
+                aria-hidden="true"
+              />
               <span>{HEADER_AUTH_CTA.label}</span>
-            </button>
+            </Button>
 
             <div className="flex items-center gap-1">
               {/* Toggle buscador móvil/tablet */}
