@@ -1,8 +1,7 @@
 import Header from "@/components/layout/Header";
 import Hero from "@/components/layout/Hero";
 import Footer from "@/components/layout/Footer";
-
-
+import { CatalogSection } from "@/features/catalog";
 
 export default function Home() {
   return (
@@ -11,8 +10,7 @@ export default function Home() {
 
       <main className="flex-1">
         <Hero />
-
-
+        <CatalogSection />
       </main>
 
       <Footer />
