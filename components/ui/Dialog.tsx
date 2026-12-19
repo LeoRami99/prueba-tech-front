@@ -2,6 +2,7 @@
 
 import { useId, type ReactNode } from "react";
 import { IoClose } from "react-icons/io5";
+import Button from "@/components/ui/Button";
 import { useNativeDialog } from "@/hooks/useDialog";
 
 export type DialogSize = "sm" | "md" | "lg" | "xl";
@@ -69,14 +70,15 @@ const Dialog = ({
       {open && (
         <div className="relative p-6 sm:p-8">
           {showCloseButton && (
-            <button
-              type="button"
+            <Button
+              variant="icon-outline"
+              size="icon"
               onClick={onClose}
               aria-label={closeLabel}
-              className="absolute right-5 top-5 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-border bg-background text-foreground transition-colors hover:border-accent hover:text-primary dark:hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="absolute right-5 top-5 rounded-full"
             >
               <IoClose className="h-5 w-5" aria-hidden="true" />
-            </button>
+            </Button>
           )}
 
           {(headerMeta || title || description) && (
