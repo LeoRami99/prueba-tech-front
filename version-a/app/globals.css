@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root,
+[data-theme="light"] {
+  /* Paleta base solicitada */
+  --background: #EFF6FF;
+  --foreground: #0F2D52;
+  --primary: #1B4F8A;
+  --primary-hover: #143D6B;
+  --primary-foreground: #FFFFFF;
+  --accent: #0EA5E9;
+  --accent-hover: #0284C7;
+  --accent-foreground: #06213A;
+
+  /* Superficies y bordes derivados en armonía */
+  --surface: #FFFFFF;
+  --surface-muted: #DCEBFE;
+  --muted-foreground: #39597E;
+  --border: #C4DBF5;
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --background: #050B14;
+    --foreground: #EFF6FF;
+    --primary: #1B4F8A;
+    --primary-hover: #2564AC;
+    --primary-foreground: #EFF6FF;
+    --accent: #0EA5E9;
+    --accent-hover: #38BDF8;
+    --accent-foreground: #050B14;
+
+    --surface: #0B1526;
+    --surface-muted: #112038;
+    --muted-foreground: #93B4D8;
+    --border: #192E4D;
+
+    color-scheme: dark;
+  }
+}
+
+[data-theme="dark"] {
+  /* Tema Black armonizado (#050B14) */
+  --background: #050B14;
+  --foreground: #EFF6FF;
+  --primary: #1B4F8A;
+  --primary-hover: #2564AC;
+  --primary-foreground: #EFF6FF;
+  --accent: #0EA5E9;
+  --accent-hover: #38BDF8;
+  --accent-foreground: #050B14;
+
+  --surface: #0B1526;
+  --surface-muted: #112038;
+  --muted-foreground: #93B4D8;
+  --border: #192E4D;
+
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-muted: var(--muted-foreground);
+  --color-border: var(--border);
+  --font-sans: var(--font-sans-ui);
+  --font-mono: var(--font-geist-mono);
+
+  /* Animaciones decorativas de la escena del libro (se usan con motion-safe:) */
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-float-delayed: float 7s ease-in-out 1.2s infinite;
+  --animate-glow: glow 5s ease-in-out infinite;
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+
+  @keyframes glow {
+    0%,
+    100% {
+      opacity: 0.75;
+      scale: 0.96;
+    }
+    50% {
+      opacity: 1;
+      scale: 1.04;
+    }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+}
+
+/* Utilidad para carruseles táctiles sin barra de scroll visible */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Sincronización visual sin parpadeo (FOUC) para el icono del selector de tema */
+.theme-icon-dark {
+  display: none;
+}
+
+.theme-icon-light {
+  display: inline-flex;
+}
+
+:root[data-theme="dark"] .theme-icon-dark {
+  display: inline-flex;
+}
+
+:root[data-theme="dark"] .theme-icon-light {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-icon-dark {
+    display: inline-flex;
+  }
+
+  :root:not([data-theme="light"]) .theme-icon-light {
+    display: none;
+  }
+}
