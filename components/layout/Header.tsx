@@ -140,6 +140,7 @@ const Header = () => {
               type="button"
               variant="secondary"
               aria-label="Accedi all'area riservata"
+              className="rounded-4xl"
             >
               <IoPersonCircleOutline
                 className="h-4.5 w-4.5"
