@@ -3,6 +3,7 @@
 import { useId } from "react";
 import { IoCloseCircle, IoSearchOutline } from "react-icons/io5";
 import { HiOutlineAdjustmentsHorizontal } from "react-icons/hi2";
+import Button from "@/components/ui/Button";
 import type { Category } from "@/data/catalog";
 
 export type FilterCategory = "Tutti" | Category;
@@ -56,14 +57,15 @@ export default function CatalogFilters({
             className="h-12 w-full rounded-full border border-border bg-surface pl-11 pr-11 text-sm text-foreground shadow-xs transition-colors placeholder:text-muted/80 hover:border-accent/60 focus:border-accent focus:outline-2 focus:outline-offset-0 focus:outline-accent/30"
           />
           {searchQuery.length > 0 && (
-            <button
-              type="button"
+            <Button
+              variant="ghost"
+              size="icon-sm"
               onClick={() => onSearchChange("")}
               aria-label="Cancella ricerca"
-              className="absolute right-3.5 top-1/2 -translate-y-1/2 cursor-pointer rounded-full p-0.5 text-muted transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-accent"
+              className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full text-muted hover:bg-transparent hover:text-foreground"
             >
               <IoCloseCircle className="h-5 w-5" aria-hidden="true" />
-            </button>
+            </Button>
           )}
         </div>
 
@@ -87,13 +89,12 @@ export default function CatalogFilters({
           </span>
 
           {hasActiveFilters && (
-            <button
-              type="button"
+            <Button
+              variant="link"
+              size="inline"
               onClick={onResetFilters}
-              className="cursor-pointer text-sm font-semibold text-primary underline decoration-accent/70 underline-offset-4 transition-colors hover:text-primary-hover dark:text-accent dark:hover:text-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-            >
-              Reimposta filtri
-            </button>
+              text="Reimposta filtri"
+            />
           )}
         </div>
       </div>
@@ -104,14 +105,15 @@ export default function CatalogFilters({
         aria-label="Filtra catalogo per categoria"
         className="flex flex-wrap items-center gap-2 sm:gap-2.5"
       >
-        <button
-          type="button"
+        <Button
+          variant={selectedCategory === "Tutti" ? "primary" : "secondary"}
+          size="inline"
           aria-pressed={selectedCategory === "Tutti"}
           onClick={() => onSelectCategory("Tutti")}
-          className={`inline-flex cursor-pointer items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+          className={`rounded-full px-4 py-2 ${
             selectedCategory === "Tutti"
-              ? "bg-primary text-primary-foreground shadow-sm shadow-primary/20 dark:ring-1 dark:ring-accent/40"
-              : "border border-border bg-surface text-foreground hover:border-accent hover:bg-surface-muted"
+              ? "shadow-sm shadow-primary/20 dark:ring-1 dark:ring-accent/40"
+              : ""
           }`}
         >
           <span>Tutti</span>
@@ -124,22 +126,23 @@ export default function CatalogFilters({
           >
             {totalCount}
           </span>
-        </button>
+        </Button>
 
         {categories.map((category) => {
           const isActive = selectedCategory === category;
           const count = countsByCategory[category] ?? 0;
 
           return (
-            <button
+            <Button
               key={category}
-              type="button"
+              variant={isActive ? "primary" : "secondary"}
+              size="inline"
               aria-pressed={isActive}
               onClick={() => onSelectCategory(category)}
-              className={`inline-flex cursor-pointer items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+              className={`rounded-full px-4 py-2 ${
                 isActive
-                  ? "bg-primary text-primary-foreground shadow-sm shadow-primary/20 dark:ring-1 dark:ring-accent/40"
-                  : "border border-border bg-surface text-foreground hover:border-accent hover:bg-surface-muted"
+                  ? "shadow-sm shadow-primary/20 dark:ring-1 dark:ring-accent/40"
+                  : ""
               }`}
             >
               <span>{category}</span>
@@ -152,7 +155,7 @@ export default function CatalogFilters({
               >
                 {count}
               </span>
-            </button>
+            </Button>
           );
         })}
       </div>
