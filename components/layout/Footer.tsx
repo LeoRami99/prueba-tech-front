@@ -11,6 +11,7 @@ import {
   type SocialLink,
 } from "@/data/navbar";
 import BrandLogo from "@/components/ui/BrandLogo";
+import FooterFilterLink from "@/components/layout/FooterFilterLink";
 
 const SOCIAL_ICON_MAP: Record<
   SocialLink["platform"],
@@ -72,16 +73,27 @@ const Footer = () => {
                   {group.title}
                 </h2>
                 <ul className="mt-3.5 space-y-2.5">
-                  {group.links.map((link) => (
-                    <li key={link.label}>
-                      <a
-                        href={link.href}
-                        className="text-sm text-muted transition-colors hover:text-primary dark:hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-                      >
-                        {link.label}
-                      </a>
-                    </li>
-                  ))}
+                  {group.links.map((link) => {
+                    const linkClass =
+                      "text-sm text-muted transition-colors hover:text-primary dark:hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+
+                    return (
+                      <li key={link.label}>
+                        {link.categoryFilter ? (
+                          <FooterFilterLink
+                            href={link.href}
+                            label={link.label}
+                            categoryFilter={link.categoryFilter}
+                            className={linkClass}
+                          />
+                        ) : (
+                          <a href={link.href} className={linkClass}>
+                            {link.label}
+                          </a>
+                        )}
+                      </li>
+                    );
+                  })}
                 </ul>
               </div>
             ))}

@@ -4,7 +4,7 @@ import Footer from "@/components/layout/Footer";
 import { products } from "@/data/catalog";
 import { SEO_CONFIG, SITE_URL } from "@/data/seo";
 import { CatalogProvider, CatalogSection } from "@/features/catalog";
-import FormSection from "@/features/contact/components/FormSection";
+import { FormSection } from "@/features/contact";
 
 const structuredData = {
   "@context": "https://schema.org",
@@ -86,7 +86,7 @@ export default function Home() {
       <div className="flex min-h-screen flex-col bg-background text-foreground">
         <Header />
 
-        <main className="flex-1">
+        <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
           <Hero />
           <CatalogSection />
           <FormSection />

@@ -11,12 +11,15 @@ export type NavItem = {
   }[];
 };
 
+export type FooterLinkItem = {
+  label: string;
+  href: string;
+  categoryFilter?: FilterCategory;
+};
+
 export type FooterGroup = {
   title: string;
-  links: {
-    label: string;
-    href: string;
-  }[];
+  links: FooterLinkItem[];
 };
 
 export type SocialLink = {
@@ -61,16 +64,32 @@ export const FOOTER_GROUPS: FooterGroup[] = [
   {
     title: "Catalogo",
     links: [
-      { label: "Tutti i prodotti", href: "#catalogo" },
-      { label: "Clinica e Neuropsicologia", href: "#catalogo" },
-      { label: "Scuola ed Età evolutiva", href: "#catalogo" },
-      { label: "Lavoro e Organizzazioni", href: "#catalogo" },
+      { label: "Tutti i prodotti", href: "#catalogo", categoryFilter: "Tutti" },
+      {
+        label: "Clinica e Neuropsicologia",
+        href: "#catalogo",
+        categoryFilter: "Clinica e Neuropsicologia",
+      },
+      {
+        label: "Scuola ed Età evolutiva",
+        href: "#catalogo",
+        categoryFilter: "Scuola ed Età evolutiva",
+      },
+      {
+        label: "Lavoro e Organizzazioni",
+        href: "#catalogo",
+        categoryFilter: "Lavoro e Organizzazioni",
+      },
     ],
   },
   {
     title: "Formazione e Servizi",
     links: [
-      { label: "Corsi di formazione", href: "#catalogo" },
+      {
+        label: "Corsi di formazione",
+        href: "#catalogo",
+        categoryFilter: "Formazione",
+      },
       { label: "Risorse per professionisti", href: "#inicio" },
       { label: "Richiedi informazioni", href: "#contatti" },
     ],

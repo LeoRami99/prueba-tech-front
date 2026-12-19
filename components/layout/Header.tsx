@@ -17,7 +17,7 @@ import { AiOutlineShoppingCart } from "react-icons/ai";
 import Button from "../ui/Button";
 
 const iconButtonClass =
-  "relative inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-foreground/85 transition-colors hover:bg-background hover:text-primary dark:hover:bg-surface-muted dark:hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+  "relative inline-flex h-8 w-8 sm:h-9 sm:w-9 cursor-pointer items-center justify-center rounded-full text-foreground/85 transition-colors hover:bg-background hover:text-primary dark:hover:bg-surface-muted dark:hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
 const Header = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -139,17 +139,18 @@ const Header = () => {
             <Button
               type="button"
               variant="secondary"
+              size="sm"
               aria-label="Accedi all'area riservata"
-              className="rounded-4xl"
+              className="h-8.5 shrink-0 gap-1.5 rounded-4xl px-2.5 text-xs sm:h-10 sm:gap-2 sm:px-4.5 sm:text-sm"
             >
               <IoPersonCircleOutline
-                className="h-4.5 w-4.5"
+                className="hidden h-4.5 w-4.5 sm:block"
                 aria-hidden="true"
               />
               <span>{HEADER_AUTH_CTA.label}</span>
             </Button>
 
-            <div className="flex items-center gap-1">
+            <div className="flex items-center gap-0.5 sm:gap-1">
               {/* Toggle buscador móvil/tablet */}
               <button
                 type="button"
