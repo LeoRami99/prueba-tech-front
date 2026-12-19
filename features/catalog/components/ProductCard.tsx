@@ -13,6 +13,7 @@ import {
   PiUsersBold,
   PiVideoCameraBold,
 } from "react-icons/pi";
+import Button from "@/components/ui/Button";
 import type { Product, ProductFormat } from "@/data/catalog";
 import {
   formatEuroIT,
@@ -213,42 +214,32 @@ export default function ProductCard({
             </div>
 
             {product.type === "test" ? (
-              <button
-                type="button"
+              <Button
+                variant={inCart ? "selected" : "primary"}
+                size="sm"
                 onClick={() => onToggleCart?.(product)}
                 aria-pressed={inCart}
-                className={`inline-flex h-10 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-full px-4 text-xs font-bold transition-all sm:text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
-                  inCart
-                    ? "border border-accent bg-accent/15 text-primary dark:bg-accent/25 dark:text-foreground"
-                    : "bg-primary text-primary-foreground hover:bg-primary-hover dark:border dark:border-accent/25"
-                }`}
-              >
-                {inCart ? (
-                  <>
-                    <PiCheckBold
-                      className="h-4 w-4 shrink-0"
-                      aria-hidden="true"
-                    />
-                    <span>Nel carrello</span>
-                  </>
-                ) : (
-                  <>
+                icon={
+                  inCart ? (
+                    <PiCheckBold className="h-4 w-4" aria-hidden="true" />
+                  ) : (
                     <PiShoppingCartSimpleBold
-                      className="h-4 w-4 shrink-0"
+                      className="h-4 w-4"
                       aria-hidden="true"
                     />
-                    <span>Aggiungi al carrello</span>
-                  </>
-                )}
-              </button>
+                  )
+                }
+                text={inCart ? "Nel carrello" : "Aggiungi al carrello"}
+                className="shrink-0 gap-1.5 rounded-full text-xs font-bold sm:text-sm"
+              />
             ) : (
-              <button
-                type="button"
+              <Button
+                variant="soft"
+                size="sm"
                 onClick={() => onSelectDetail?.(product)}
-                className="inline-flex h-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-primary/30 bg-background px-4 text-xs font-bold text-primary transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground sm:text-sm dark:border-accent/35 dark:bg-surface-muted dark:text-accent dark:hover:border-accent dark:hover:bg-accent dark:hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-              >
-                Scopri di più
-              </button>
+                text="Scopri di più"
+                className="shrink-0 rounded-full text-xs font-bold sm:text-sm"
+              />
             )}
           </div>
         </div>
