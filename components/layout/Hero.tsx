@@ -6,7 +6,7 @@ const Hero = () => {
   return (
     <section
       id="inicio"
-      className="relative overflow-hidden bg-linear-to-b from-white via-sky-50/50 to-back py-10 sm:py-16 lg:py-22 dark:bg-surface dark:bg-none"
+      className="relative overflow-hidden bg-linear-to-b from-white via-sky-50/50 to-background py-10 sm:py-16 lg:py-22 dark:bg-surface dark:bg-none"
     >
 
       <div className="relative z-10 mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-4 sm:px-6 md:gap-12 lg:grid-cols-12 lg:gap-10 lg:px-8 xl:gap-12">
