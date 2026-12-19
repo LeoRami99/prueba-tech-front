@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { NAV_ITEMS } from "@/data/navbar";
+import { NAV_ITEMS, type NavItem } from "@/data/navbar";
+import { useCatalog } from "@/features/catalog/context/CatalogProvider";
 
 type NavbarProps = {
   className?: string;
@@ -16,6 +17,7 @@ const Navbar = ({
 }: NavbarProps) => {
   const [openLabel, setOpenLabel] = useState<string | null>(null);
   const navRef = useRef<HTMLElement>(null);
+  const { setSelectedCategory } = useCatalog();
 
   useEffect(() => {
     const handlePointerDown = (event: MouseEvent) => {
@@ -38,9 +40,21 @@ const Navbar = ({
     };
   }, []);
 
+  const handleItemClick = (item: NavItem) => {
+    if (item.categoryFilter) {
+      setSelectedCategory(item.categoryFilter);
+    }
+    setOpenLabel(null);
+    onNavigate?.();
+  };
+
   if (mobile) {
     return (
-      <nav ref={navRef} aria-label="Navegación principal móvil" className={className}>
+      <nav
+        ref={navRef}
+        aria-label="Navigazione principale mobile"
+        className={className}
+      >
         <ul className="flex flex-col divide-y divide-border/60">
           {NAV_ITEMS.map((item) => {
             const hasSubmenu = Boolean(item.submenu?.length);
@@ -82,10 +96,7 @@ const Navbar = ({
                         <li key={sub.label}>
                           <a
                             href={sub.href}
-                            onClick={() => {
-                              setOpenLabel(null);
-                              onNavigate?.();
-                            }}
+                            onClick={() => handleItemClick(item)}
                             className="block rounded-md px-3 py-2 text-sm text-muted transition-colors hover:bg-background hover:text-foreground dark:hover:bg-surface-muted"
                           >
                             <span className="block font-medium text-foreground">
@@ -108,9 +119,9 @@ const Navbar = ({
             return (
               <li key={item.label} className="py-1.5">
                 <a
-                  href={item.href ?? "#"}
-                  onClick={onNavigate}
-                  className="block rounded-lg px-2 py-2.5 text-[15px] font-medium text-foreground transition-colors hover:bg-background hover:text-primary dark:hover:bg-surface-muted dark:hover:text-accent"
+                  href={item.href}
+                  onClick={() => handleItemClick(item)}
+                  className="block rounded-lg px-2 py-2.5 text-[15px] font-medium text-foreground transition-colors hover:bg-background hover:text-primary dark:hover:bg-surface-muted dark:hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
                   {item.label}
                 </a>
@@ -123,8 +134,12 @@ const Navbar = ({
   }
 
   return (
-    <nav ref={navRef} aria-label="Navegación principal" className={className}>
-      <ul className="flex items-center gap-6 lg:gap-8">
+    <nav
+      ref={navRef}
+      aria-label="Navigazione principale"
+      className={className}
+    >
+      <ul className="flex items-center gap-5 xl:gap-7">
         {NAV_ITEMS.map((item) => {
           const hasSubmenu = Boolean(item.submenu?.length);
           const isOpen = openLabel === item.label;
@@ -151,7 +166,7 @@ const Navbar = ({
                         prev === item.label ? null : item.label
                       )
                     }
-                    className="inline-flex cursor-pointer items-center gap-1.5 py-2 text-[15px] font-medium text-foreground/90 transition-colors hover:text-primary dark:hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+                    className="inline-flex cursor-pointer items-center gap-1.5 py-2 text-sm font-semibold text-foreground/90 transition-colors hover:text-primary dark:hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent xl:text-[15px]"
                   >
                     <span>{item.label}</span>
                     <svg
@@ -181,7 +196,7 @@ const Navbar = ({
                             <a
                               role="menuitem"
                               href={sub.href}
-                              onClick={() => setOpenLabel(null)}
+                              onClick={() => handleItemClick(item)}
                               className="block rounded-lg px-3.5 py-2.5 transition-colors hover:bg-background dark:hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-accent"
                             >
                               <span className="block text-sm font-semibold text-foreground">
@@ -201,8 +216,9 @@ const Navbar = ({
                 </>
               ) : (
                 <a
-                  href={item.href ?? "#"}
-                  className="inline-flex items-center py-2 text-[15px] font-medium text-foreground/90 transition-colors hover:text-primary dark:hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+                  href={item.href}
+                  onClick={() => handleItemClick(item)}
+                  className="inline-flex items-center py-2 text-sm font-semibold text-foreground/90 transition-colors hover:text-primary dark:hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent xl:text-[15px]"
                 >
                   {item.label}
                 </a>
