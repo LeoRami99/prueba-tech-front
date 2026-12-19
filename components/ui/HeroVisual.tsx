@@ -4,7 +4,7 @@ import girlBook from "@/public/images/girl-book.webp";
 
 export default function HeroVisual() {
   return (
-    <div className="relative mx-auto w-full max-w-[350px] pr-2.5 pb-2.5 sm:max-w-md sm:pr-4 sm:pb-4 lg:mr-0 lg:ml-auto lg:max-w-[430px] xl:max-w-110">
+    <div className="relative mx-auto w-full max-w-87.5 pr-2.5 pb-2.5 sm:max-w-md sm:pr-4 sm:pb-4 lg:mr-0 lg:ml-auto lg:max-w-107.5 xl:max-w-110">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute left-1/2 top-1/2 h-[90%] w-[90%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(14,165,233,0.30)_0%,rgba(27,79,138,0.14)_45%,transparent_70%)] blur-2xl motion-safe:animate-glow dark:bg-[radial-gradient(circle,rgba(14,165,233,0.40)_0%,rgba(27,79,138,0.22)_45%,transparent_70%)]"
