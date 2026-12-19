@@ -1,0 +1,83 @@
+# ==============================================================================
+# Root .gitignore — Monorepo Giunti Psychometrics (Version A: Next.js | Version B: Laravel)
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. Node.js & Package Managers (version-a & version-b)
+# ------------------------------------------------------------------------------
+node_modules/
+.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# ------------------------------------------------------------------------------
+# 2. Next.js & TypeScript Build Artifacts (version-a)
+# ------------------------------------------------------------------------------
+.next/
+out/
+build/
+coverage/
+.vercel/
+*.tsbuildinfo
+next-env.d.ts
+
+# ------------------------------------------------------------------------------
+# 3. Laravel, Composer & PHP Runtime Artifacts (version-b)
+# ------------------------------------------------------------------------------
+vendor/
+**/public/hot
+**/public/storage
+**/storage/*.key
+**/storage/logs/*.log
+**/storage/app/public/*
+!**/storage/app/public/.gitignore
+**/storage/framework/cache/data/*
+!**/storage/framework/cache/data/.gitignore
+**/storage/framework/sessions/*
+!**/storage/framework/sessions/.gitignore
+**/storage/framework/testing/*
+!**/storage/framework/testing/.gitignore
+**/storage/framework/views/*
+!**/storage/framework/views/.gitignore
+**/bootstrap/cache/*
+!**/bootstrap/cache/.gitignore
+*.sqlite
+*.sqlite-journal
+*.sqlite-shm
+*.sqlite-wal
+.phpunit.result.cache
+.phpunit.cache/
+Homestead.json
+Homestead.yaml
+auth.json
+
+# ------------------------------------------------------------------------------
+# 4. Variables de Entorno y Certificados (conservando .env.example)
+# ------------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+
+# ------------------------------------------------------------------------------
+# 5. Sistema Operativo (macOS / Windows / Linux) e IDEs
+# ------------------------------------------------------------------------------
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+.fleet/
+*.swp
+*.swo
