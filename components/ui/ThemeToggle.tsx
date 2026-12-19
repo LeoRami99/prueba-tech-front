@@ -1,7 +1,6 @@
 "use client";
 
 import { useLayoutEffect, useSyncExternalStore } from "react";
-import { FaRegMoon, FaRegSun } from "react-icons/fa6";
 
 type Theme = "light" | "dark";
 
@@ -22,7 +21,7 @@ function resolveCurrentTheme(): Theme {
     const stored = localStorage.getItem(STORAGE_KEY);
     if (stored === "dark" || stored === "light") return stored;
   } catch {
-    // Acceso a localStorage bloqueado
+    // Accesso a localStorage non disponibile
   }
 
   return window.matchMedia("(prefers-color-scheme: dark)").matches
@@ -80,7 +79,7 @@ export default function ThemeToggle({
     try {
       localStorage.setItem(STORAGE_KEY, next);
     } catch {
-
+      // Ignora se lo storage è bloccato dal browser
     }
     applyThemeToDocument(next);
     window.dispatchEvent(new Event(THEME_EVENT));
@@ -94,20 +93,43 @@ export default function ThemeToggle({
     <button
       type="button"
       onClick={toggleTheme}
-      title="Switch theme (light/dark)"
-      aria-label="Switch theme (light/dark)"
+      title="Cambia tra tema chiaro e tema scuro"
+      aria-label="Cambia tra tema chiaro e tema scuro"
       aria-pressed={theme === "dark"}
       suppressHydrationWarning
       className={`${baseClasses} ${className}`.trim()}
     >
       <span className="theme-icon-light items-center gap-1.5">
-        <FaRegMoon />
-        {!compact && <span>Dark</span>}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.75"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="h-5 w-5"
+        >
+          <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z" />
+        </svg>
+        {!compact && <span>Scuro</span>}
       </span>
 
       <span className="theme-icon-dark items-center gap-1.5">
-        <FaRegSun />
-        {!compact && <span>Light</span>}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.75"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="h-5 w-5 text-accent"
+        >
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+        </svg>
+        {!compact && <span>Chiaro</span>}
       </span>
     </button>
   );
