@@ -1,0 +1,152 @@
+// =============================================================================
+// Block: .btn (BEM Button System — paridad exacta con Versione A)
+// =============================================================================
+
+.btn
+  display inline-flex
+  align-items center
+  justify-content center
+  gap 0.5rem
+  border 1px solid transparent
+  border-radius 0.75rem
+  font-weight 600
+  cursor pointer
+  transition background-color 150ms ease, color 150ms ease, border-color 150ms ease, box-shadow 150ms ease
+  focus-ring(2px)
+
+  &:disabled
+    pointer-events none
+    opacity 0.5
+
+  &__icon
+    display inline-flex
+    flex-shrink 0
+    align-items center
+    justify-content center
+
+  // Modificadores de forma
+  &--pill
+    border-radius 9999px
+
+  // Modificadores de tamaño
+  &--xs
+    height 2.25rem
+    padding 0 0.75rem
+    font-size 0.75rem
+
+  &--sm
+    height 2.5rem
+    padding 0 1rem
+    font-size 0.875rem
+
+  &--md
+    height 2.75rem
+    padding 0 1.25rem
+    font-size 0.875rem
+
+  &--lg
+    height 3rem
+    padding 0 1.5rem
+    font-size 1rem
+
+  &--icon
+    width 2.25rem
+    height 2.25rem
+    padding 0
+
+  &--icon-sm
+    width 1.5rem
+    height 1.5rem
+    padding 0
+
+  &--inline
+    height auto
+    padding 0
+    border none
+    border-radius 0.375rem
+    font-size 0.875rem
+
+  // Modificadores de variante
+  &--primary
+    background-color var(--primary)
+    color var(--primary-foreground)
+    &:hover
+      background-color var(--primary-hover)
+    +dark-theme()
+      border-color rgba(14, 165, 233, 0.25)
+
+  &--secondary
+    border-color var(--border)
+    background-color var(--surface)
+    color var(--foreground)
+    &:hover
+      border-color var(--accent)
+      background-color var(--surface-muted)
+
+  &--soft
+    border-color rgba(27, 79, 138, 0.25)
+    background-color var(--background)
+    color var(--primary)
+    &:hover
+      border-color var(--primary)
+      background-color var(--primary)
+      color var(--primary-foreground)
+    +dark-theme()
+      border-color rgba(14, 165, 233, 0.35)
+      background-color var(--surface-muted)
+      color var(--accent)
+      &:hover
+        border-color var(--accent)
+        background-color var(--accent)
+        color var(--accent-foreground)
+
+  &--selected
+    border-color var(--accent)
+    background-color rgba(14, 165, 233, 0.15)
+    color var(--primary)
+    +dark-theme()
+      background-color rgba(14, 165, 233, 0.25)
+      color var(--foreground)
+
+  &--accent
+    background-color var(--accent)
+    color var(--accent-foreground)
+    &:hover
+      background-color var(--accent-hover)
+
+  &--ghost
+    border-color transparent
+    background-color transparent
+    color var(--foreground)
+    &:hover
+      background-color var(--background)
+      color var(--primary)
+    +dark-theme()
+      &:hover
+        background-color var(--surface-muted)
+        color var(--accent)
+
+  &--link
+    border-color transparent
+    background-color transparent
+    color var(--primary)
+    text-decoration underline
+    text-decoration-color rgba(14, 165, 233, 0.7)
+    text-underline-offset 4px
+    &:hover
+      color var(--primary-hover)
+    +dark-theme()
+      color var(--accent)
+      &:hover
+        color var(--accent-hover)
+
+  &--icon-outline
+    border-color var(--border)
+    background-color var(--background)
+    color var(--foreground)
+    &:hover
+      border-color var(--accent)
+      color var(--primary)
+    +dark-theme()
+      &:hover
+        color var(--accent)

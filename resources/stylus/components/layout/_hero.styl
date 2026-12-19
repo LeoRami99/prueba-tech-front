@@ -1,0 +1,167 @@
+// =============================================================================
+// Block: .hero
+// =============================================================================
+
+.hero
+  position relative
+  overflow hidden
+  background linear-gradient(to bottom, #FFFFFF 0%, rgba(240, 249, 255, 0.65) 52%, var(--background) 100%)
+  padding-top 2.5rem
+  padding-bottom 2.5rem
+
+  +media-sm()
+    padding-top 4rem
+    padding-bottom 4rem
+
+  +media-lg()
+    padding-top 5.5rem
+    padding-bottom 5.5rem
+
+  +dark-theme()
+    background var(--surface)
+
+  &__container
+    position relative
+    z-index 10
+    width 100%
+    max-width $container-max
+    margin-left auto
+    margin-right auto
+    display grid
+    grid-template-columns 1fr
+    align-items center
+    gap 2.5rem
+    padding-left 1rem
+    padding-right 1rem
+
+    +media-sm()
+      padding-left 1.5rem
+      padding-right 1.5rem
+
+    +media-md()
+      gap 3rem
+
+    +media-lg()
+      grid-template-columns repeat(12, minmax(0, 1fr))
+      gap 2.5rem
+      padding-left 2rem
+      padding-right 2rem
+
+    +media-xl()
+      gap 3rem
+
+  &__content
+    margin-left auto
+    margin-right auto
+    display flex
+    width 100%
+    max-width 36rem
+    flex-direction column
+    align-items flex-start
+
+    +media-lg()
+      grid-column span 6 / span 6
+      margin-left 0
+      margin-right 0
+      max-width none
+
+  &__title
+    max-width 36rem
+    text-wrap pretty
+    font-size 2rem
+    font-weight 900
+    line-height 1.14
+    letter-spacing -0.025em
+    color var(--primary)
+
+    +media-sm()
+      font-size 2.25rem
+    +media-md()
+      font-size 3rem
+    +media-lg()
+      font-size 2.75rem
+    +media-xl()
+      font-size 3rem
+
+    +dark-theme()
+      color var(--foreground)
+
+  &__subtitle
+    margin-top 1rem
+    max-width 54ch
+    text-wrap pretty
+    font-size 0.9375rem
+    line-height 1.625
+    color var(--muted-foreground)
+
+    +media-sm()
+      margin-top 1.5rem
+      font-size 1.125rem
+
+  &__actions
+    margin-top 1.75rem
+    display flex
+    width 100%
+    flex-direction column
+    gap 0.75rem
+
+    +media-sm()
+      margin-top 2.25rem
+      width auto
+      flex-direction row
+
+  &__cta
+    width 100%
+    +media-sm()
+      width auto
+
+  &__cta-svg
+    width 1.125rem
+    height 1.125rem
+
+  &__stats
+    margin-top 2rem
+    display grid
+    width 100%
+    grid-template-columns repeat(3, minmax(0, 1fr))
+    gap 0.625rem
+    border-top 1px solid #e2e8f0
+    padding-top 1.25rem
+
+    +media-sm()
+      margin-top 2.5rem
+      gap 1.5rem
+      padding-top 1.5rem
+
+    +dark-theme()
+      border-top-color rgba(255, 255, 255, 0.1)
+
+  &__stat
+    min-width 0
+
+  &__stat-value
+    font-size 1.25rem
+    font-weight 700
+    font-variant-numeric tabular-nums
+    color var(--primary)
+
+    +media-sm()
+      font-size 1.875rem
+
+    +dark-theme()
+      color var(--accent)
+
+  &__stat-label
+    margin-top 0.125rem
+    font-size 0.75rem
+    line-height 1.375
+    color var(--muted-foreground)
+
+    +media-sm()
+      margin-top 0.25rem
+      font-size 0.875rem
+
+  &__visual-col
+    width 100%
+    +media-lg()
+      grid-column span 6 / span 6

@@ -1,0 +1,20 @@
+{
+  "name": "giunti-psychometrics-version-b",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Giunti Psychometrics Italia — Versione B (Laravel + Blade + Stylus + BEM + jQuery + Gulp)",
+  "scripts": {
+    "dev": "gulp watch",
+    "watch": "gulp watch",
+    "build": "gulp build --production"
+  },
+  "dependencies": {
+    "jquery": "^3.7.1"
+  },
+  "devDependencies": {
+    "clean-css": "^5.3.3",
+    "gulp": "^5.0.0",
+    "stylus": "^0.64.0",
+    "terser": "^5.39.0"
+  }
+}

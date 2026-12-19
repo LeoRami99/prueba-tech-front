@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Sitemap: https://catalogo.giuntipsy.it/sitemap.xml
+Host: https://catalogo.giuntipsy.it
