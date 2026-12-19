@@ -7,6 +7,7 @@ import {
   PiUserCircleBold,
   PiUsersBold,
 } from "react-icons/pi";
+import Button from "@/components/ui/Button";
 import Dialog from "@/components/ui/Dialog";
 import type { Product } from "@/data/catalog";
 import {
@@ -74,30 +75,23 @@ export default function ProductDetailDialog({
               </p>
             </div>
 
-            <button
-              type="button"
+            <Button
+              variant={inCart ? "selected" : "primary"}
+              size="md"
               onClick={() => onToggleCart(product)}
-              className={`inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-full px-6 text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
-                inCart
-                  ? "border border-accent bg-accent/15 text-primary dark:bg-accent/25 dark:text-foreground"
-                  : "bg-primary text-primary-foreground hover:bg-primary-hover"
-              }`}
-            >
-              {inCart ? (
-                <>
+              icon={
+                inCart ? (
                   <PiCheckBold className="h-4 w-4" aria-hidden="true" />
-                  <span>Aggiunto al carrello</span>
-                </>
-              ) : (
-                <>
+                ) : (
                   <PiShoppingCartSimpleBold
                     className="h-4 w-4"
                     aria-hidden="true"
                   />
-                  <span>Aggiungi al carrello</span>
-                </>
-              )}
-            </button>
+                )
+              }
+              text={inCart ? "Aggiunto al carrello" : "Aggiungi al carrello"}
+              className="rounded-full px-6 font-bold"
+            />
           </div>
         )
       }
