@@ -1,10 +1,19 @@
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 
 export type ButtonVariant =
-  "primary" | "secondary" | "accent" | "ghost" | "on-primary";
-export type ButtonSize = "sm" | "md" | "lg";
+  | "primary"
+  | "secondary"
+  | "soft"
+  | "selected"
+  | "accent"
+  | "ghost"
+  | "link"
+  | "icon-outline"
+  | "on-primary";
 
-type ButtonProps = ComponentPropsWithoutRef<"button"> & {
+export type ButtonSize = "xs" | "sm" | "md" | "lg" | "icon" | "icon-sm" | "inline";
+
+export type ButtonProps = ComponentPropsWithoutRef<"button"> & {
   text?: string;
   children?: ReactNode;
   icon?: ReactNode;
@@ -14,21 +23,33 @@ type ButtonProps = ComponentPropsWithoutRef<"button"> & {
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    "bg-primary text-primary-foreground hover:bg-primary-hover border border-primary/80 dark:border-accent/25",
-  accent:
-    "bg-accent text-accent-foreground hover:bg-accent-hover border border-transparent",
+    "bg-primary text-primary-foreground hover:bg-primary-hover dark:border dark:border-accent/25",
   secondary:
-    "bg-surface text-foreground border border-border hover:border-accent hover:bg-surface-muted",
+    "border border-border bg-surface text-foreground hover:border-accent hover:bg-surface-muted",
+  soft:
+    "border border-primary/25 bg-background text-primary hover:border-primary hover:bg-primary hover:text-primary-foreground dark:border-accent/35 dark:bg-surface-muted dark:text-accent dark:hover:border-accent dark:hover:bg-accent dark:hover:text-accent-foreground",
+  selected:
+    "border border-accent bg-accent/15 text-primary dark:bg-accent/25 dark:text-foreground",
+  accent:
+    "bg-accent text-accent-foreground hover:bg-accent-hover",
   ghost:
-    "bg-transparent text-foreground border border-transparent hover:bg-surface-muted",
+    "bg-transparent text-foreground/85 hover:bg-background hover:text-primary dark:hover:bg-surface-muted dark:hover:text-accent",
+  link:
+    "bg-transparent text-primary underline decoration-accent/70 underline-offset-4 hover:text-primary-hover dark:text-accent dark:hover:text-accent-hover",
+  "icon-outline":
+    "border border-border bg-background text-foreground hover:border-accent hover:text-primary dark:hover:text-accent",
   "on-primary":
     "bg-transparent text-primary-foreground border border-primary-foreground/30 hover:border-accent hover:bg-white/10",
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
-  sm: "h-9 px-3.5 text-sm ",
-  md: "h-11 px-5 text-sm ",
-  lg: "h-12 px-6 text-base ",
+  xs: "h-9 px-3 text-xs",
+  sm: "h-10 px-4 text-sm",
+  md: "h-11 px-5 text-sm",
+  lg: "h-12 px-6 text-base",
+  icon: "h-9 w-9 p-0",
+  "icon-sm": "h-6 w-6 p-0",
+  inline: "h-auto p-0 text-sm",
 };
 
 export function getButtonClasses({
@@ -40,8 +61,12 @@ export function getButtonClasses({
   size?: ButtonSize;
   className?: string;
 } = {}) {
+  const hasBaseHidden = /(?:^|\s)hidden(?:\s|$)/.test(className);
+
   return [
-    "inline-flex cursor-pointer items-center justify-center gap-2 font-semibold transition-colors",
+    hasBaseHidden
+      ? "cursor-pointer items-center justify-center gap-2 font-semibold transition-colors"
+      : "inline-flex cursor-pointer items-center justify-center gap-2 font-semibold transition-colors",
     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
     "disabled:pointer-events-none disabled:opacity-50",
     variantClasses[variant],
