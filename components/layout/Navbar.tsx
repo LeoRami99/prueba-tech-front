@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Button from "@/components/ui/Button";
 import { NAV_ITEMS, type NavItem } from "@/data/navbar";
 import { useCatalog } from "@/features/catalog/context/CatalogProvider";
 
@@ -63,15 +64,16 @@ const Navbar = ({
             if (hasSubmenu) {
               return (
                 <li key={item.label} className="py-1.5">
-                  <button
-                    type="button"
+                  <Button
+                    variant="ghost"
+                    size="inline"
                     aria-expanded={isOpen}
                     onClick={() =>
                       setOpenLabel((prev) =>
                         prev === item.label ? null : item.label
                       )
                     }
-                    className="flex w-full cursor-pointer items-center justify-between rounded-lg px-2 py-2.5 text-left text-[15px] font-medium text-foreground transition-colors hover:bg-background dark:hover:bg-surface-muted"
+                    className="w-full justify-between rounded-lg px-2 py-2.5 text-left text-[15px] font-medium text-foreground"
                   >
                     <span>{item.label}</span>
                     <svg
@@ -88,7 +90,7 @@ const Navbar = ({
                     >
                       <path d="m5.5 7.75 4.5 4.5 4.5-4.5" />
                     </svg>
-                  </button>
+                  </Button>
 
                   {isOpen && (
                     <ul className="mt-1 space-y-1 pb-2 pl-4">
@@ -157,8 +159,9 @@ const Navbar = ({
             >
               {hasSubmenu ? (
                 <>
-                  <button
-                    type="button"
+                  <Button
+                    variant="ghost"
+                    size="inline"
                     aria-haspopup="true"
                     aria-expanded={isOpen}
                     onClick={() =>
@@ -166,7 +169,7 @@ const Navbar = ({
                         prev === item.label ? null : item.label
                       )
                     }
-                    className="inline-flex cursor-pointer items-center gap-1.5 py-2 text-sm font-semibold text-foreground/90 transition-colors hover:text-primary dark:hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent xl:text-[15px]"
+                    className="gap-1.5 py-2 text-sm font-semibold text-foreground/90 hover:bg-transparent dark:hover:bg-transparent xl:text-[15px]"
                   >
                     <span>{item.label}</span>
                     <svg
@@ -183,7 +186,7 @@ const Navbar = ({
                     >
                       <path d="m5.5 7.75 4.5 4.5 4.5-4.5" />
                     </svg>
-                  </button>
+                  </Button>
 
                   {isOpen && (
                     <div className="absolute left-0 top-full z-50 pt-2">
