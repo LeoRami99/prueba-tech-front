@@ -1,6 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useSyncExternalStore } from "react";
+import Button from "@/components/ui/Button";
 
 type Theme = "light" | "dark";
 
@@ -85,19 +86,16 @@ export default function ThemeToggle({
     window.dispatchEvent(new Event(THEME_EVENT));
   };
 
-  const baseClasses = compact
-    ? "inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-foreground/85 transition-colors hover:bg-background hover:text-primary dark:hover:bg-surface-muted dark:hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-    : "inline-flex h-9 cursor-pointer items-center gap-2 rounded-lg border border-border bg-surface px-3 text-xs font-medium text-foreground transition-colors hover:border-accent hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
-
   return (
-    <button
-      type="button"
+    <Button
+      variant={compact ? "ghost" : "secondary"}
+      size={compact ? "icon" : "xs"}
       onClick={toggleTheme}
       title="Cambia tra tema chiaro e tema scuro"
       aria-label="Cambia tra tema chiaro e tema scuro"
       aria-pressed={theme === "dark"}
       suppressHydrationWarning
-      className={`${baseClasses} ${className}`.trim()}
+      className={`${compact ? "rounded-full" : "rounded-lg font-medium"} ${className}`.trim()}
     >
       <span className="theme-icon-light items-center gap-1.5">
         <svg
@@ -131,6 +129,6 @@ export default function ThemeToggle({
         </svg>
         {!compact && <span>Chiaro</span>}
       </span>
-    </button>
+    </Button>
   );
 }
