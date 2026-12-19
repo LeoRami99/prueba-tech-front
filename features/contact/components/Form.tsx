@@ -85,13 +85,13 @@ const Form = () => {
                 scientifico e commerciale ti risponderà al più presto
                 all&apos;indirizzo indicato.
               </p>
-              <button
-                type="button"
+              <Button
+                variant="link"
+                size="inline"
                 onClick={() => setSubmitSuccess(false)}
-                className="mt-5 inline-flex cursor-pointer items-center text-sm font-semibold text-primary underline decoration-accent underline-offset-4 transition-colors hover:text-primary-hover dark:text-accent dark:hover:text-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-              >
-                Invia un altro messaggio
-              </button>
+                text="Invia un altro messaggio"
+                className="mt-5"
+              />
             </div>
           </div>
         </div>
