@@ -1,0 +1,24 @@
+// =============================================================================
+// Block: .brand-logo
+// =============================================================================
+
+.brand-logo
+  display inline-flex
+  align-items center
+  gap 0.625rem
+
+  &__mark
+    width 2rem
+    height 2rem
+    flex-shrink 0
+
+  &__text
+    display flex
+    flex-direction column
+    font-size 0.9375rem // 15px
+    font-weight 700
+    line-height 1.08
+    letter-spacing -0.02em
+    color var(--primary)
+    +dark-theme()
+      color var(--foreground)

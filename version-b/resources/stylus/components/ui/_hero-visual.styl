@@ -1,0 +1,203 @@
+// =============================================================================
+// Block: .hero-visual
+// =============================================================================
+
+.hero-visual
+  position relative
+  margin-left auto
+  margin-right auto
+  width 100%
+  max-width 21.875rem // 350px
+  padding-right 0.625rem
+  padding-bottom 0.625rem
+
+  +media-sm()
+    max-width 28rem
+    padding-right 1rem
+    padding-bottom 1rem
+
+  +media-lg()
+    margin-right 0
+    margin-left auto
+    max-width 26.875rem
+
+  +media-xl()
+    max-width 27.5rem
+
+  &__glow
+    pointer-events none
+    position absolute
+    left 50%
+    top 50%
+    width 90%
+    height 90%
+    transform translate(-50%, -50%)
+    border-radius 9999px
+    background radial-gradient(circle, rgba(14, 165, 233, 0.30) 0%, rgba(27, 79, 138, 0.14) 45%, transparent 70%)
+    filter blur(36px)
+
+    +dark-theme()
+      background radial-gradient(circle, rgba(14, 165, 233, 0.40) 0%, rgba(27, 79, 138, 0.22) 45%, transparent 70%)
+
+    @media (prefers-reduced-motion: no-preference)
+      animation giunti-glow 5s ease-in-out infinite
+
+  &__stage
+    position relative
+
+  &__frame-outline
+    pointer-events none
+    position absolute
+    inset 0
+    transform translate(0.625rem, 0.625rem)
+    border-radius 1.5rem
+    border 2px dashed rgba(27, 79, 138, 0.2)
+
+    +media-sm()
+      transform translate(1rem, 1rem)
+      border-radius 2rem
+
+    +dark-theme()
+      border-color rgba(14, 165, 233, 0.25)
+
+  &__media
+    position relative
+    aspect-ratio 4 / 5
+    overflow hidden
+    border-radius 1.5rem
+    box-shadow 0 25px 50px -12px rgba(27, 79, 138, 0.25), 0 0 0 1px rgba(0, 0, 0, 0.05)
+
+    +media-sm()
+      border-radius 2rem
+
+    +dark-theme()
+      box-shadow 0 25px 50px -12px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.1)
+
+  &__image
+    width 100%
+    height 100%
+    object-fit cover
+    object-position 50% 58%
+
+  &__overlay
+    pointer-events none
+    position absolute
+    inset 0
+    background linear-gradient(to top, rgba(27, 79, 138, 0.35), transparent 55%, transparent)
+
+  &__badge
+    pointer-events none
+    position absolute
+    z-index 10
+    display flex
+    max-width calc(100% - 1.25rem)
+    align-items center
+    gap 0.5rem
+    border-radius 0.75rem
+    border 1px solid rgba(255, 255, 255, 0.65)
+    background-color rgba(255, 255, 255, 0.86)
+    padding 0.5rem 0.625rem
+    box-shadow 0 10px 25px -5px rgba(27, 79, 138, 0.16)
+    backdrop-filter blur(12px)
+
+    +media-sm()
+      gap 0.625rem
+      border-radius 1rem
+      padding 0.625rem 0.875rem
+
+    +dark-theme()
+      border-color rgba(255, 255, 255, 0.12)
+      background-color rgba(11, 21, 38, 0.84)
+
+    &--top
+      left 0.625rem
+      top 0.875rem
+      +media-sm()
+        left -1.25rem
+        top 1.75rem
+      +media-lg()
+        left -0.75rem
+      +media-xl()
+        left -1.75rem
+      @media (prefers-reduced-motion: no-preference)
+        animation giunti-float 6s ease-in-out infinite
+
+    &--bottom
+      right 0.625rem
+      bottom 0.875rem
+      +media-sm()
+        right -1rem
+        bottom 2.25rem
+      +media-lg()
+        right 0.5rem
+      +media-xl()
+        right -1.25rem
+      @media (prefers-reduced-motion: no-preference)
+        animation giunti-float 7s ease-in-out 1.2s infinite
+
+  &__badge-icon
+    display flex
+    width 1.75rem
+    height 1.75rem
+    flex-shrink 0
+    align-items center
+    justify-content center
+    border-radius 0.5rem
+
+    +media-sm()
+      width 2rem
+      height 2rem
+      border-radius 0.75rem
+
+    &--primary
+      background-color var(--primary)
+      color var(--primary-foreground)
+
+    &--accent
+      background-color var(--accent)
+      color var(--accent-foreground)
+
+  &__badge-svg
+    width 1rem
+    height 1rem
+    +media-sm()
+      width 1.125rem
+      height 1.125rem
+
+  &__badge-copy
+    display flex
+    min-width 0
+    flex-direction column
+    line-height 1.25
+
+  &__badge-eyebrow
+    overflow hidden
+    text-overflow ellipsis
+    white-space nowrap
+    font-size 0.625rem
+    font-weight 600
+    text-transform uppercase
+    letter-spacing 0.05em
+    color var(--muted-foreground)
+    +media-sm()
+      font-size 0.6875rem
+
+  &__badge-title
+    overflow hidden
+    text-overflow ellipsis
+    white-space nowrap
+    font-size 0.75rem
+    font-weight 600
+    color var(--foreground)
+    +media-sm()
+      font-size 0.875rem
+
+  &__badge-sub
+    overflow hidden
+    text-overflow ellipsis
+    white-space nowrap
+    font-size 0.625rem
+    font-weight 500
+    color var(--muted-foreground)
+    +media-sm()
+      font-size 0.6875rem

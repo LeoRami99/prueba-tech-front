@@ -1,0 +1,131 @@
+// =============================================================================
+// Block: .footer
+// =============================================================================
+
+.footer
+  border-top 1px solid var(--border)
+  background-color var(--surface)
+
+  &__container
+    container-box()
+    padding-top 3rem
+    padding-bottom 3rem
+    +media-sm()
+      padding-top 4rem
+      padding-bottom 4rem
+
+  &__grid
+    display grid
+    grid-template-columns 1fr
+    gap 2.5rem
+    +media-md()
+      grid-template-columns repeat(12, minmax(0, 1fr))
+
+  &__brand-col
+    +media-md()
+      grid-column span 5 / span 5
+
+  &__logo-link
+    display inline-flex
+    border-radius 0.375rem
+    focus-ring(4px)
+
+  &__description
+    margin-top 1rem
+    max-width 24rem
+    font-size 0.875rem
+    line-height 1.625
+    color var(--muted-foreground)
+
+  &__social
+    margin-top 1.5rem
+
+  &__social-title
+    font-size 0.75rem
+    font-weight 600
+    color var(--foreground)
+
+  &__social-list
+    margin-top 0.75rem
+    display flex
+    align-items center
+    gap 0.625rem
+
+  &__social-link
+    display inline-flex
+    width 2.5rem
+    height 2.5rem
+    align-items center
+    justify-content center
+    border-radius 9999px
+    border 1px solid var(--border)
+    background-color var(--background)
+    color var(--foreground)
+    transition background-color 150ms ease, border-color 150ms ease, color 150ms ease
+    focus-ring(2px)
+
+    &:hover
+      border-color var(--accent)
+      background-color var(--primary)
+      color var(--primary-foreground)
+
+    +dark-theme()
+      background-color var(--surface-muted)
+      &:hover
+        border-color var(--accent)
+        background-color var(--accent)
+        color var(--accent-foreground)
+
+  &__social-svg
+    width 1rem
+    height 1rem
+
+  &__groups
+    display grid
+    grid-template-columns repeat(2, minmax(0, 1fr))
+    gap 2rem
+
+    +media-sm()
+      grid-template-columns repeat(3, minmax(0, 1fr))
+
+    +media-md()
+      grid-column span 7 / span 7
+
+  &__group-title
+    font-size 0.875rem
+    font-weight 600
+    color var(--foreground)
+
+  &__links
+    margin-top 0.875rem
+    display flex
+    flex-direction column
+    gap 0.625rem
+
+  &__link
+    font-size 0.875rem
+    color var(--muted-foreground)
+    border-radius 0.25rem
+    transition color 150ms ease
+    focus-ring(2px)
+
+    &:hover
+      color var(--primary)
+      +dark-theme()
+        color var(--accent)
+
+  &__bottom
+    margin-top 3rem
+    display flex
+    flex-direction column
+    align-items flex-start
+    justify-content space-between
+    gap 0.75rem
+    border-top 1px solid var(--border)
+    padding-top 1.5rem
+    font-size 0.75rem
+    color var(--muted-foreground)
+
+    +media-sm()
+      flex-direction row
+      align-items center

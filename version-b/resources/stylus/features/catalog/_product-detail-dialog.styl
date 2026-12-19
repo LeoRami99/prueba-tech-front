@@ -1,0 +1,96 @@
+// =============================================================================
+// Block: .product-detail (Contenido interior del Modal "Scopri di più")
+// =============================================================================
+
+.product-detail
+  &__badge
+    border-radius 9999px
+    background-color rgba(27, 79, 138, 0.1)
+    padding 0.25rem 0.75rem
+    font-size 0.75rem
+    font-weight 600
+    color var(--primary)
+    +dark-theme()
+      background-color rgba(27, 79, 138, 0.32)
+      color var(--accent)
+
+  &__category
+    font-size 0.75rem
+    font-weight 600
+    color var(--muted-foreground)
+
+  &__meta
+    display flex
+    flex-direction column
+    gap 0.625rem
+    border-radius 1rem
+    border 1px solid var(--border)
+    background-color var(--background)
+    padding 1rem
+    font-size 0.875rem
+    +dark-theme()
+      background-color rgba(17, 32, 56, 0.55)
+
+  &__meta-row
+    display flex
+    align-items center
+    gap 0.625rem
+
+  &__meta-svg
+    width 1.125rem
+    height 1.125rem
+    flex-shrink 0
+    color var(--primary)
+    +dark-theme()
+      color var(--accent)
+
+  &__meta-key
+    color var(--muted-foreground)
+
+  &__meta-val
+    font-weight 600
+    color var(--foreground)
+
+  &__footer
+    display flex
+    flex-wrap wrap
+    align-items center
+    justify-content space-between
+    gap 1rem
+
+  &__price-top
+    display flex
+    align-items center
+    gap 0.5rem
+
+  &__price-original
+    font-size 0.75rem
+    font-weight 500
+    font-variant-numeric tabular-nums
+    color var(--muted-foreground)
+    text-decoration line-through
+
+  &__discount
+    border-radius 9999px
+    background-color rgba(14, 165, 233, 0.15)
+    padding 0.125rem 0.5rem
+    font-size 0.75rem
+    font-weight 700
+    font-variant-numeric tabular-nums
+    color var(--primary)
+    +dark-theme()
+      background-color rgba(14, 165, 233, 0.25)
+      color var(--accent)
+
+  &__price-current
+    font-size 1.5rem
+    font-weight 800
+    font-variant-numeric tabular-nums
+    color var(--primary)
+    +dark-theme()
+      color var(--foreground)
+
+  &__cart-btn
+    padding-left 1.5rem
+    padding-right 1.5rem
+    font-weight 700

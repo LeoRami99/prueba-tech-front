@@ -1,0 +1,48 @@
+// =============================================================================
+// Mixins reutilizables (Responsive, Accesibilidad WCAG 2.1 AA, Truncado, Tema)
+// =============================================================================
+
+media-sm()
+  @media (min-width: $bp-sm)
+    {block}
+
+media-md()
+  @media (min-width: $bp-md)
+    {block}
+
+media-lg()
+  @media (min-width: $bp-lg)
+    {block}
+
+media-xl()
+  @media (min-width: $bp-xl)
+    {block}
+
+dark-theme()
+  [data-theme="dark"] &
+    {block}
+  @media (prefers-color-scheme: dark)
+    :root:not([data-theme="light"]) &
+      {block}
+
+focus-ring($offset = 2px)
+  &:focus-visible
+    outline 2px solid var(--accent)
+    outline-offset $offset
+
+line-clamp($lines = 2)
+  display -webkit-box
+  -webkit-line-clamp $lines
+  -webkit-box-orient vertical
+  overflow hidden
+
+container-box($px-base = 1.25rem, $px-sm = 2rem)
+  width 100%
+  max-width $container-max
+  margin-left auto
+  margin-right auto
+  padding-left $px-base
+  padding-right $px-base
+  +media-sm()
+    padding-left $px-sm
+    padding-right $px-sm
